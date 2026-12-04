@@ -25,6 +25,7 @@ class AppContainer(private val context: Context) {
         scope.launch {
             block()
             Bell.reschedule(context)
+            app.stele.notify.WordWidget.refresh(context)
         }
     }
 }

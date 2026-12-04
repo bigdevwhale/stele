@@ -74,6 +74,10 @@ fun JournalTab(field: Field, go: Go) {
             }
         }
         item {
+            SectionTitle(if (app.stele.ui.T.locale(c).language == "ru") "Пёс экспедиции" else "The expedition dog")
+            app.stele.ui.argo.ArgoCard(field, go)
+        }
+        item {
             SectionTitle(stringResource(R.string.journal_field))
             UCard { Calendar(field) }
         }

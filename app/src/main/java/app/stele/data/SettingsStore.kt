@@ -46,6 +46,8 @@ data class Settings(
     val hints: Set<String> = emptySet(),
     /** Sand by day, the museum after closing by night, or as the phone has it (#1). */
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** The expedition dog's name, if renamed (#2). */
+    val dogName: String = "",
 )
 
 enum class ThemeMode {
@@ -78,6 +80,7 @@ class SettingsStore(context: Context) {
         hallSeen = this[HALL_SEEN] ?: 0,
         hints = this[HINTS] ?: emptySet(),
         theme = ThemeMode.of(this[THEME]),
+        dogName = this[DOG_NAME] ?: "",
     )
 
     suspend fun now(): Settings = settings.first()
@@ -101,6 +104,7 @@ class SettingsStore(context: Context) {
             it[HALL_SEEN] = s.hallSeen
             it[HINTS] = s.hints
             it[THEME] = s.theme.name
+            it[DOG_NAME] = s.dogName
         }
     }
 
@@ -121,5 +125,6 @@ class SettingsStore(context: Context) {
         val HALL_SEEN = intPreferencesKey("hall_seen")
         val HINTS = stringSetPreferencesKey("hints")
         val THEME = stringPreferencesKey("theme")
+        val DOG_NAME = stringPreferencesKey("dog_name")
     }
 }

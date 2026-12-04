@@ -6,6 +6,21 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.4.0] - 2026-12-04
+
+### Added
+- **The expedition dog (#2):** Argo – Odysseus' dog, renamable – grows with your cleanings: a puppy, a helper at 60, a sniffer at 250, the keeper of the dig at 700, with more expedition kit on him at each stage. At milestones from 10 to 700 cleanings he digs up twelve things – a bone, a bandana, a brush, a trowel… up to a scarab – each with a line of its own. His card is in the journal, his page shows the stages and the collection, and the end of a cleaning shows him digging when he found something. At night he sleeps. The dog and his things are drawn in the app's muted palette.
+- **A word widget (#3):** «A find» puts one of your finds with its meaning and dig on the home screen – a new one every hour, the next one on ↻, and a tap on the card starts a cleaning.
+
+### Changed
+- **The bottom menu:** «+» is no longer a ball sunk below the tabs but a filled pill in the same row, with the word «Add» under it.
+
+<!-- tg
+В Стеле появился пёс экспедиции Арго: он растёт вместе с твоими расчистками и откапывает 12 вещей для экспедиции – от косточки до скарабея.
+Новый виджет «Находка»: слово с переводом на главном экране, каждый час новое.
+Кнопка «+» в нижнем меню теперь стоит ровно в ряд с вкладками.
+-->
+
 ## [1.3.1] - 2026-11-08
 
 ### Added

@@ -146,7 +146,7 @@ fun CleanScreen(source: String, field: Field, go: Go) {
         }
         val f = queue.getOrNull(index)?.let { field.find(it) }
         if (f == null) {
-            Summary(done, queue.isEmpty(), go)
+            Summary(done, queue.isEmpty(), go, field)
             return@Column
         }
         val dig = field.dig(f.digId)
@@ -433,7 +433,7 @@ private fun Banner(d: Done) {
 }
 
 @Composable
-private fun Summary(done: List<Done>, empty: Boolean, go: Go) {
+private fun Summary(done: List<Done>, empty: Boolean, go: Go, field: Field) {
     val c = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (empty) {
@@ -473,6 +473,8 @@ private fun Summary(done: List<Done>, empty: Boolean, go: Go) {
         val right = done.count { it.grade.n >= Grade.GOOD.n }
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.summary_right, right, done.size), style = UType.Muted)
+        // what the expedition dog dug up meanwhile (#2)
+        if (done.isNotEmpty() && field.reviews.isNotEmpty()) app.stele.ui.argo.ArgoDug(field, done.size)
         Spacer(Modifier.height(20.dp))
         PrimaryButton(stringResource(R.string.done), { go.back() }, Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))

@@ -128,6 +128,8 @@ class Field(
     private val byVessel = finds.filter { it.vesselId != 0L }.groupBy { it.vesselId }
     private val reviewsBy = reviews.groupBy { it.findId }
 
+    /** Finds cleaned so far, forgeries aside: what the expedition dog grows on (#2). */
+    val cleanings: Int by lazy { reviews.count { it.mode != app.stele.data.Mode.FORGERY.name } }
     fun dig(id: Long) = digs.firstOrNull { it.id == id }
     fun vessel(id: Long) = vessels.firstOrNull { it.id == id }
     fun find(id: Long) = finds.firstOrNull { it.id == id }
@@ -208,6 +210,7 @@ class Go(private val nav: NavHostController) {
     fun text() = nav.navigate("text") { launchSingleTop = true }
     fun anki() = nav.navigate("anki") { launchSingleTop = true }
     fun settings() = nav.navigate("settings") { launchSingleTop = true }
+    fun argo() = nav.navigate("argo") { launchSingleTop = true }
     fun back() = nav.popBackStack()
 
     /** After saving a new dig: straight into it, with the editor gone from the back stack. */
@@ -352,6 +355,7 @@ fun SteleRoot(settings: Settings, request: Request? = null) {
             }
             composable("text") { TextScreen(field, go) }
             composable("settings") { SettingsScreen(field, go) }
+            composable("argo") { app.stele.ui.argo.ArgoScreen(field, go) }
             composable("anki") { app.stele.ui.find.AnkiScreen(field, go) }
         }
     }
@@ -375,19 +379,15 @@ private fun MainTabs(tab: Tab, onTab: (Tab) -> Unit, go: Go, field: Field) {
         ) {
             NavItem(Icons.Rounded.AccountBalance, stringResource(R.string.tab_museum), tab == Tab.MUSEUM) { onTab(Tab.MUSEUM) }
             NavItem(Icons.Rounded.Landscape, stringResource(R.string.tab_digs), tab == Tab.DIGS) { onTab(Tab.DIGS) }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Box(
-                    Modifier.size(50.dp).shadow(3.dp, CircleShape).clip(CircleShape).background(U.c.clay).clickable { if (field.digs.isEmpty()) go.newDig() else go.add() },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Rounded.Add, stringResource(R.string.new_find), Modifier.size(28.dp), tint = U.c.surface) }
-            }
+            // the «+» stands in the row like the tabs: a filled pill over its own word, not a ball sunk below them
+            NavItem(Icons.Rounded.Add, stringResource(R.string.tab_add), false, filled = true) { if (field.digs.isEmpty()) go.newDig() else go.add() }
             NavItem(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.tab_journal), tab == Tab.JOURNAL) { onTab(Tab.JOURNAL) }
         }
     }
 }
 
 @Composable
-private fun RowScope.NavItem(icon: ImageVector, label: String, selected: Boolean, onClick: () -> Unit) {
+private fun RowScope.NavItem(icon: ImageVector, label: String, selected: Boolean, filled: Boolean = false, onClick: () -> Unit) {
     val color = if (selected) U.c.clay else U.c.faint
     Column(
         Modifier
@@ -398,8 +398,8 @@ private fun RowScope.NavItem(icon: ImageVector, label: String, selected: Boolean
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.clip(RoundedCornerShape(50)).background(if (selected) U.c.claySoft else Color.Transparent).padding(horizontal = 18.dp, vertical = 4.dp),
-        ) { Icon(icon, null, Modifier.size(22.dp), tint = color) }
+            Modifier.clip(RoundedCornerShape(50)).background(if (filled) U.c.clay else if (selected) U.c.claySoft else Color.Transparent).padding(horizontal = 18.dp, vertical = 4.dp),
+        ) { Icon(icon, if (filled) label else null, Modifier.size(22.dp), tint = if (filled) U.c.surface else color) }
         Spacer(Modifier.height(3.dp))
         Text(label, fontFamily = Manrope, fontSize = 11.5.sp, color = color, maxLines = 1)
     }

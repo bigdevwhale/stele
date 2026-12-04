@@ -29,6 +29,7 @@
     <string name="tab_museum">Museum</string>
     <string name="tab_digs">Digs</string>
     <string name="tab_journal">Journal</string>
+    <string name="tab_add">Add</string>
     <string name="new_find">New find</string>
 
     <!-- Stages -->
@@ -565,4 +566,9 @@
     <string name="community_chat_hint">all the apps and people</string>
     <string name="community_support">Support Stele</string>
     <string name="community_support_hint">for new digs and brushes</string>
+    <string name="widget_name">A find</string>
+    <string name="widget_about">One of your finds with its meaning on the home screen: a new one every hour.</string>
+    <string name="widget_label">FIND</string>
+    <string name="widget_empty">Your finds will show here.</string>
+    <string name="widget_next">Next find</string>
 </resources>

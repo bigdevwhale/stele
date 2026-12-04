@@ -29,6 +29,7 @@
     <string name="tab_museum">Музей</string>
     <string name="tab_digs">Раскопы</string>
     <string name="tab_journal">Журнал</string>
+    <string name="tab_add">Добавить</string>
     <string name="new_find">Новая находка</string>
 
     <!-- Stages -->
@@ -631,4 +632,9 @@
     <string name="community_chat_hint">все приложения и люди</string>
     <string name="community_support">Поддержать Стелу</string>
     <string name="community_support_hint">на новые раскопы и кисточки</string>
+    <string name="widget_name">Находка</string>
+    <string name="widget_about">Одна из твоих находок с переводом на главном экране – каждый час новая.</string>
+    <string name="widget_label">НАХОДКА</string>
+    <string name="widget_empty">Здесь появятся твои находки.</string>
+    <string name="widget_next">Следующая находка</string>
 </resources>
